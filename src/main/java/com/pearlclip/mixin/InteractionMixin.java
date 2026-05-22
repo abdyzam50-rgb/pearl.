@@ -1,6 +1,7 @@
 package com.pearlclip.mixin;
 
 import com.pearlclip.ClipResult;
+import com.pearlclip.HumanNoise;
 import com.pearlclip.PearlClipCalculator;
 import com.pearlclip.PearlClipMod;
 import net.minecraft.client.MinecraftClient;
@@ -33,7 +34,7 @@ public class InteractionMixin {
 
         pearlclip$didModify = false;
 
-        if (!PearlClipMod.clipKey.isPressed()) return;
+        if (!PearlClipMod.isClipActive()) return;
 
         ItemStack stack = player.getStackInHand(hand);
         if (!(stack.getItem() instanceof EnderPearlItem)) return;
@@ -47,15 +48,18 @@ public class InteractionMixin {
         pearlclip$savedYaw = player.getYaw();
         pearlclip$savedPitch = player.getPitch();
 
-        player.setYaw(result.yaw);
-        player.setPitch(result.pitch);
+        float finalYaw = HumanNoise.applyYaw(result.yaw);
+        float finalPitch = HumanNoise.applyPitch(result.pitch);
+
+        player.setYaw(finalYaw);
+        player.setPitch(finalPitch);
 
         ClientPlayNetworkHandler networkHandler = client.getNetworkHandler();
         if (networkHandler != null) {
             networkHandler.sendPacket(
                 new PlayerMoveC2SPacket.LookAndOnGround(
-                    result.yaw,
-                    result.pitch,
+                    finalYaw,
+                    finalPitch,
                     player.isOnGround(),
                     player.horizontalCollision
                 )

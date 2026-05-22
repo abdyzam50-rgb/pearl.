@@ -17,7 +17,10 @@ public class PearlClipConfig {
             .getConfigDir()
             .resolve("pearlclip.json");
 
+    public boolean enabled = true;
     public boolean hudEnabled = true;
+    public boolean humanNoise = true;
+    public boolean holdMode = true;
     public int maxWallThickness = 3;
     public int scanDistance = 6;
 
