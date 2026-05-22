@@ -3,6 +3,7 @@ package com.pearlclip;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.loader.api.FabricLoader;
+import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -23,6 +24,9 @@ public class PearlClipConfig {
     public boolean holdMode = true;
     public int maxWallThickness = 3;
     public int scanDistance = 6;
+
+    public int clipKeyCode = GLFW.GLFW_KEY_G;
+    public int guiKeyCode = GLFW.GLFW_KEY_RIGHT_CONTROL;
 
     public static PearlClipConfig load() {
         if (Files.exists(CONFIG_PATH)) {

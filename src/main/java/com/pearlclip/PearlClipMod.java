@@ -32,11 +32,16 @@ public class PearlClipMod implements ClientModInitializer {
         guiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.pearlclip.gui",
                 InputUtil.Type.KEYSYM,
-                InputUtil.UNKNOWN_KEY.getCode(),
+                GLFW.GLFW_KEY_RIGHT_CONTROL,
                 "category.pearlclip.main"
         ));
 
+        clipKey.setBoundKey(InputUtil.Type.KEYSYM.createFromCode(CONFIG.clipKeyCode));
+        guiKey.setBoundKey(InputUtil.Type.KEYSYM.createFromCode(CONFIG.guiKeyCode));
+        KeyBinding.updateKeysByCode();
+
         HudRenderCallback.EVENT.register(new PearlClipHud());
+        PearlPreviewRenderer.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
