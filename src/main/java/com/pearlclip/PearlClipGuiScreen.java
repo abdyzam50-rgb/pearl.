@@ -101,8 +101,13 @@ public class PearlClipGuiScreen extends Screen {
         addDrawableChild(guiKeyButton);
         row += GAP + 4;
 
+        int halfW = (BTN_W - 4) / 2;
+        addDrawableChild(ButtonWidget.builder(Text.literal("History"),
+                btn -> this.client.setScreen(new ClipHistoryScreen(this)))
+                .dimensions(bx, row, halfW, BTN_H).build());
+
         addDrawableChild(ButtonWidget.builder(Text.literal("Done"), btn -> close())
-                .dimensions(bx, row, BTN_W, BTN_H).build());
+                .dimensions(bx + halfW + 4, row, halfW, BTN_H).build());
     }
 
     private void startListening(KeyBinding binding) {

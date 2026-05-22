@@ -1,5 +1,6 @@
 package com.pearlclip.mixin;
 
+import com.pearlclip.ClipHistory;
 import com.pearlclip.ClipResult;
 import com.pearlclip.HumanNoise;
 import com.pearlclip.PearlClipCalculator;
@@ -66,6 +67,7 @@ public class InteractionMixin {
             );
         }
 
+        ClipHistory.record(client.player.getPos(), result.wallThickness);
         pearlclip$didModify = true;
     }
 
