@@ -11,6 +11,9 @@
   "entrypoints": {
     "client": [
       "com.pearlclip.PearlClipMod"
+    ],
+    "modmenu": [
+      "com.pearlclip.ModMenuIntegration"
     ]
   },
   "mixins": [
@@ -19,6 +22,8 @@
   "depends": {
     "fabricloader": ">=0.16.0",
     "fabric-api": "*",
-    "minecraft": "~1.21.1"
+    "minecraft": "~1.21.1",
+    "cloth-config": ">=15.0.0",
+    "modmenu": ">=11.0.0"
   }
 }

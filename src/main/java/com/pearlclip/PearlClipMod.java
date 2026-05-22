@@ -12,9 +12,12 @@ public class PearlClipMod implements ClientModInitializer {
     public static final String MOD_ID = "pearlclip";
 
     public static KeyBinding clipKey;
+    public static PearlClipConfig CONFIG;
 
     @Override
     public void onInitializeClient() {
+        CONFIG = PearlClipConfig.load();
+
         clipKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.pearlclip.activate",
                 InputUtil.Type.KEYSYM,
