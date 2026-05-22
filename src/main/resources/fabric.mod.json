@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "pearlclip",
+  "version": "${version}",
+  "name": "Pearl Clip",
+  "description": "QoL mod that assists with pearl clipping through thin walls by automatically calculating aim angles.",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.pearlclip.PearlClipMod"
+    ]
+  },
+  "mixins": [
+    "pearlclip.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1"
+  }
+}

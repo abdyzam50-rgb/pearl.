@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.pearlclip.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "InteractionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "5O55Rwzd425z3PS4gwS9-"
+uri = "file://pearlclip-src.zip"
+type = "unspecified"
+title = "Pearl Clip Mod - Source Code"
